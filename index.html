@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎹 Harmonic Code - FAQ HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #050509;
+            --main-cyan: #00f2fe;
+            --main-blue: #4facfe;
+            --neon-yellow: #fff350;
+            --neon-red: #ff073a;
+            --text-color: #e0e0e0;
+            --panel-bg: rgba(20, 20, 35, 0.85);
+            --border-glow: 0 0 10px rgba(79, 172, 254, 0.5);
+            --font-retro: 'Press Start 2P', cursive;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        /* Reset e Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 20px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: background-move 60s linear infinite;
+        }
+
+        @keyframes background-move {
+            from { background-position: 0 0, 40px 60px, 130px 270px; }
+            to { background-position: 550px 550px, 390px 410px, 380px 820px; }
+        }
+
+        /* Container Principale (HUD) */
+        .hud-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--panel-bg);
+            border: 3px solid var(--main-blue);
+            border-radius: 12px;
+            box-shadow: var(--border-glow), inset 0 0 15px rgba(0,0,0,0.5);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Header Principale */
+        .main-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--main-cyan);
+        }
+
+        h1 {
+            font-family: var(--font-retro);
+            font-size: 2.2rem;
+            color: var(--main-cyan);
+            text-shadow: 0 0 15px var(--main-cyan), 2px 2px 0px #000;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--neon-yellow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Decorazioni HUD */
+        .hud-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 4px solid var(--main-cyan);
+        }
+        .top-left { top: -5px; left: -5px; border-right: none; border-bottom: none; }
+        .top-right { top: -5px; right: -5px; border-left: none; border-bottom: none; }
+        .bottom-left { bottom: -5px; left: -5px; border-right: none; border-top: none; }
+        .bottom-right { bottom: -5px; right: -5px; border-left: none; border-top: none; }
+
+        /* Sezioni */
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        section:hover {
+            border-color: rgba(79, 172, 254, 0.4);
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.2);
+        }
+
+        h2 {
+            font-family: var(--font-retro);
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        h2 i {
+            color: var(--main-cyan);
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            font-family: var(--font-retro);
+            font-size: 1rem;
+            color: var(--main-blue);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 i { margin-right: 10px; font-size: 1.1rem;}
+
+        p { margin-bottom: 15px; }
+        strong { color: var(--main-cyan); font-weight: 700; }
+
+        /* Tabella Retro-Gaming */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 2px solid var(--main-blue);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-body);
+            min-width: 500px;
+        }
+
+        thead {
+            background-color: rgba(79, 172, 254, 0.2);
+        }
+
+        th {
+            font-family: var(--font-retro);
+            font-size: 0.8rem;
+            color: var(--neon-yellow);
+            text-align: left;
+            padding: 15px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--main-blue);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(79, 172, 254, 0.2);
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: rgba(79, 172, 254, 0.1); }
+
+        /* Power Cards & Liste */
+        .important-callout {
+            background: rgba(255, 7, 58, 0.1);
+            border: 2px solid var(--neon-red);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(255, 7, 58, 0.3);
+            position: relative;
+        }
+        
+        .important-callout::before {
+            content: '⚠️ WARNING';
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: var(--neon-red);
+            color: #fff;
+            font-family: var(--font-retro);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .important-callout strong { color: #fff; text-shadow: 0 0 5px #fff;}
+
+        ul.game-list, ol.game-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        ul.game-list li, ol.game-list li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        /* Proiettili lista personalizzati (Cyan Squares) */
+        ul.game-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--main-cyan);
+            box-shadow: 0 0 5px var(--main-cyan);
+            transform: rotate(45deg);
+        }
+
+        /* Numeri lista personalizzati */
+        ol.game-list { counter-reset: game-counter; }
+        ol.game-list li { counter-increment: game-counter; padding-left: 40px;}
+        ol.game-list li::before {
+            content: counter(game-counter);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-family: var(--font-retro);
+            font-size: 0.9rem;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 5px var(--neon-yellow);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(224, 224, 224, 0.6);
+            border-top: 1px solid rgba(79, 172, 254, 0.3);
+            padding-top: 20px;
+            font-style: italic;
+        }
+        
+        footer strong { color: rgba(224, 224, 224, 0.8); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5rem; }
+            .subtitle { font-size: 1rem; }
+            h2 { font-size: 1rem; }
+            body { font-size: 16px; }
+            .hud-container { margin: 10px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hud-container">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+
+        <header class="main-header">
+            <h1>🎹 Harmonic Code</h1>
+            <p class="subtitle">Domande Frequenti (FAQ) - HUD v1.0</p>
+            <p>Benvenuti nella guida rapida per risolvere ogni dubbio sulle meccaniche di gioco. Ricorda: <strong>l'unione fa la forza!</strong></p>
+        </header>
+
+        <main>
+            <section id="regole">
+                <h2><i class="fas fa-scroll"></i> 📜 Regole di Base</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Domanda</th>
+                                <th><i class="fas fa-robot"></i> Risposta del Sistema</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Come si vince il gioco?</strong></td>
+                                <td>Si vince quando <strong>TUTTE</strong> le squadre aprono le proprie scatole e assemblano correttamente l'Harmonic Code. È una vittoria collettiva!</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cosa succede se ci blocchiamo?</strong></td>
+                                <td>Potete usare una <strong>Power Card</strong>, chiedere aiuto a un'altra squadra (guadagnando entrambi XP) o consultare il <strong>Game Master</strong>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Si può comunicare tra squadre?</strong></td>
+                                <td>Sì, è incoraggiato! Alcune sfide richiedono obbligatoriamente la collaborazione per essere superate.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chi è il Game Master?</strong></td>
+                                <td>È l'insegnante, che agisce come il "Fantasma del Maestro dei Bit". Valida le soluzioni e gestisce il tempo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="powercards">
+                <h2><i class="fas fa-bolt"></i> ⚡ Power Cards</h2>
+                <div class="important-callout">
+                    Ogni squadra possiede <strong>una sola</strong> Power Card e può usarla <strong>una sola volta</strong> per partita. Usatela con strategia!
+                </div>
+                <ul class="game-list">
+                    <li><strong>Posso usarne più di una?</strong> No, il limite è una per squadra.</li>
+                    <li><strong>Come funziona il <em>Time Freeze</em>?</strong> Mostra la carta al Game Master: il timer si fermerà per 5 minuti.</li>
+                    <li><strong>Possiamo scambiarle?</strong> No, le Power Card sono assegnate alla squadra e non sono trasferibili.</li>
+                </ul>
+            </section>
+
+            <section id="sfide">
+                <h2><i class="fas fa-key"></i> 🔑 Sfide e Codici</h2>
+                <ol class="game-list">
+                    <li><strong>Come otteniamo il codice?</strong> Risolvendo la sfida del livello. I numeri derivano da concetti matematici o geometrici (es. numero di lati, ampiezza angoli).</li>
+                    <li><strong>E se il codice è sbagliato?</strong> Il Game Master vi avviserà. Ricontrollate i calcoli e confrontatevi con i compagni: non c'è penalità di tempo, solo un invito a riflettere.</li>
+                    <li><strong>Cosa c'è nelle scatole?</strong> Un frammento dell'Harmonic Code (una parte della melodia finale).</li>
+                    <li><strong>Le sfide collaborative sono obbligatorie?</strong> Sì, sono essenziali per il progresso e per accumulare XP extra.</li>
+                </ol>
+            </section>
+
+            <section id="punteggi">
+                <h2><i class="fas fa-star"></i> ⭐ Punteggi (XP)</h2>
+                <ul class="game-list">
+                    <li><strong>Barra XP Collettiva:</strong> Ogni successo alimenta un'unica barra per tutta la classe. L'obiettivo è riempirla al 100%.</li>
+                    <li><strong>XP Extra:</strong> Si ottengono aiutando gli altri, trovando soluzioni creative o completando sfide collaborative complesse.</li>
+                    <li><strong>Penalità Power Card:</strong> Se usate "Salta il Livello", non otterrete gli XP relativi a quella specifica parte della sfida.</li>
+                </ul>
+            </section>
+
+            <section id="finale">
+                <h2><i class="fas fa-trophy"></i> 🏆 Sfida Finale</h2>
+                
+                <h3><i class="fas fa-puzzle-piece"></i> L'Assemblaggio</h3>
+                <p>Una volta aperte tutte le scatole, ogni gruppo presenta il proprio frammento. Dovrete collaborare per capire l'ordine logico (musicale, visivo o numerico) e ricostruire l'opera del Maestro.</p>
+
+                <h3><i class="fas fa-lightbulb"></i> Supporto</h3>
+                <p>Se l'ordine sembra impossibile da trovare, il Game Master fornirà indizi progressivi. Non c'è un timer fisso: l'obiettivo è il ragionamento logico di gruppo.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>-- <i class="fas fa-code"></i> Documentazione ufficiale del progetto <strong>Harmonic Code</strong> - Core System 2026 --</p>
+        </footer>
+    </div>
+
+</body>
+</html>
